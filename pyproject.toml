@@ -1,0 +1,14 @@
+[project]
+name = "slooze-assignment"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.2.15",
+    "langchain-groq>=1.1.2",
+    "langchain-tavily>=0.2.18",
+    "langfuse>=4.5.0",
+    "python-dotenv>=1.2.2",
+    "streamlit>=1.56.0",
+]
