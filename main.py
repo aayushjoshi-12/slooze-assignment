@@ -5,14 +5,31 @@ import uuid
 from typing import Any, Optional
 
 import streamlit as st
-from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_core.messages import AIMessageChunk
 from langchain_tavily.tavily_search import TavilySearch
 from langfuse.langchain import CallbackHandler
 from langgraph.checkpoint.memory import InMemorySaver
 
-load_dotenv()
+
+def _load_env_from_streamlit_secrets() -> None:
+    secret_keys = (
+        "OPENAI_API_KEY",
+        "TAVILY_API_KEY",
+        "GROQ_API_KEY",
+        "LANGFUSE_PUBLIC_KEY",
+        "LANGFUSE_SECRET_KEY",
+    )
+    for key in secret_keys:
+        try:
+            value = st.secrets.get(key)
+        except Exception:
+            value = None
+        if value:
+            os.environ[key] = str(value)
+
+
+_load_env_from_streamlit_secrets()
 
 langfuse_callback: Optional[CallbackHandler] = None
 if os.getenv("LANGFUSE_SECRET_KEY") and os.getenv("LANGFUSE_PUBLIC_KEY"):
